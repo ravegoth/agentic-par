@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Tokens the agent reads vs number of logs">
+<title>Tokens the agent reads vs number of logs</title>
+<style>
+.draw{stroke-dasharray:var(--len);animation:draw 1.6s ease-out .2s backwards}
+.fade{animation:fade .6s ease-out backwards}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.draw,.fade,.rise{animation:none}}
+</style>
+<rect width="820" height="440" rx="12" fill="#0d1117"/>
+<text x="28" y="40" font-size="20" font-weight="700" fill="#efefef">Tokens the agent reads vs number of logs</text>
+<text x="28" y="64" font-size="13" fill="#9c9c9c">task: check service logs for problems · log scale · counted with ttok</text>
+<line x1="78" y1="376.0" x2="610" y2="376.0" stroke="#21262d"/>
+<text x="68" y="380.0" font-size="12" text-anchor="end" fill="#9c9c9c">100</text>
+<line x1="78" y1="282.7" x2="610" y2="282.7" stroke="#21262d"/>
+<text x="68" y="286.7" font-size="12" text-anchor="end" fill="#9c9c9c">1k</text>
+<line x1="78" y1="189.3" x2="610" y2="189.3" stroke="#21262d"/>
+<text x="68" y="193.3" font-size="12" text-anchor="end" fill="#9c9c9c">10k</text>
+<line x1="78" y1="96.0" x2="610" y2="96.0" stroke="#21262d"/>
+<text x="68" y="100.0" font-size="12" text-anchor="end" fill="#9c9c9c">100k</text>
+<line x1="78" y1="376" x2="610" y2="376" stroke="#3a414b"/>
+<text x="78.0" y="398" font-size="12" text-anchor="middle" fill="#9c9c9c">1</text>
+<text x="184.4" y="398" font-size="12" text-anchor="middle" fill="#9c9c9c">2</text>
+<text x="290.8" y="398" font-size="12" text-anchor="middle" fill="#9c9c9c">4</text>
+<text x="397.2" y="398" font-size="12" text-anchor="middle" fill="#9c9c9c">8</text>
+<text x="503.6" y="398" font-size="12" text-anchor="middle" fill="#9c9c9c">16</text>
+<text x="610.0" y="398" font-size="12" text-anchor="middle" fill="#9c9c9c">32</text>
+<text x="344.0" y="424" font-size="12" text-anchor="middle" fill="#9c9c9c">service logs checked</text>
+<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity=".28"/><stop offset="1" stop-color="#338ced" stop-opacity="0"/></linearGradient></defs>
+<path d="M78.0,243.4 L184.4,214.7 L290.8,185.9 L397.2,157.6 L503.6,129.2 L610.0,101.1" fill="none" stroke="#7d8590" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="draw" style="--len:551"/>
+<circle cx="78.0" cy="243.4" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.30s"/>
+<circle cx="184.4" cy="214.7" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.52s"/>
+<circle cx="290.8" cy="185.9" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.73s"/>
+<circle cx="397.2" cy="157.6" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.95s"/>
+<circle cx="503.6" cy="129.2" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:1.17s"/>
+<circle cx="610.0" cy="101.1" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:1.38s"/>
+<g class="fade" style="animation-delay:.4s"><path d="M78.0,341.0 L184.4,318.9 L290.8,297.0 L397.2,272.0 L503.6,246.0 L610.0,218.8" fill="none" stroke="#5b636e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+</g><circle cx="78.0" cy="341.0" r="4" fill="#5b636e" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.30s"/>
+<circle cx="184.4" cy="318.9" r="4" fill="#5b636e" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.52s"/>
+<circle cx="290.8" cy="297.0" r="4" fill="#5b636e" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.73s"/>
+<circle cx="397.2" cy="272.0" r="4" fill="#5b636e" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.95s"/>
+<circle cx="503.6" cy="246.0" r="4" fill="#5b636e" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:1.17s"/>
+<circle cx="610.0" cy="218.8" r="4" fill="#5b636e" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:1.38s"/>
+<path d="M78.0,368.3 L184.4,364.7 L290.8,349.6 L397.2,326.3 L503.6,300.8 L610.0,278.1 L610.0,376 L78.0,376 Z" fill="url(#area)" class="fade" style="animation-delay:1.2s"/>
+<path d="M78.0,368.3 L184.4,364.7 L290.8,349.6 L397.2,326.3 L503.6,300.8 L610.0,278.1" fill="none" stroke="#338ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="draw" style="--len:541"/>
+<circle cx="78.0" cy="368.3" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.30s"/>
+<circle cx="184.4" cy="364.7" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.52s"/>
+<circle cx="290.8" cy="349.6" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.73s"/>
+<circle cx="397.2" cy="326.3" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:0.95s"/>
+<circle cx="503.6" cy="300.8" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:1.17s"/>
+<circle cx="610.0" cy="278.1" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2" class="fade" style="animation-delay:1.38s"/>
+<g class="fade" style="animation-delay:1.5s"><text x="624" y="99.1" font-size="13" fill="#efefef">tail each log</text><text x="624" y="115.1" font-size="12" fill="#9c9c9c">88,240 tokens, 32 calls</text></g>
+<g class="fade" style="animation-delay:1.5s"><text x="624" y="216.8" font-size="13" fill="#efefef">tail | grep each log</text><text x="624" y="232.8" font-size="12" fill="#9c9c9c">4,832 tokens, 32 calls</text></g>
+<g class="fade" style="animation-delay:1.5s"><text x="624" y="276.1" font-size="13" font-weight="700" fill="#efefef">par map --dedupe</text><text x="624" y="292.1" font-size="12" fill="#9c9c9c">1,119 tokens, 1 call</text></g>
+<g class="fade" style="animation-delay:1.6s"><rect x="669.2" y="25" width="122.8" height="26" rx="13" fill="#13233a"/><text x="730.6" y="43" font-size="14" font-weight="700" text-anchor="middle" fill="#338ced">−98.7% tokens</text></g>
+<text x="792" y="424" font-size="11" text-anchor="end" fill="#9c9c9c">bench/bench.sh · Windows 11</text>
+</svg>

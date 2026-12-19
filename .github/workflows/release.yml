@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: build
+        run: |
+          set -e
+          mkdir dist
+          for t in windows/amd64 windows/arm64 linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
+            os=${t%/*}; arch=${t#*/}; ext=; [ "$os" = windows ] && ext=.exe
+            name="par_${GITHUB_REF_NAME}_${os}_${arch}"
+            mkdir "dist/$name"
+            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath \
+              -ldflags "-s -w -buildid= -X main.version=${GITHUB_REF_NAME}" \
+              -o "dist/$name/par$ext" ./cmd/par
+            cp README.md LICENSE skills/par/SKILL.md "dist/$name/"
+            if [ "$os" = windows ]; then (cd dist && zip -qr "$name.zip" "$name"); else tar -C dist -czf "dist/$name.tar.gz" "$name"; fi
+          done
+          (cd dist && sha256sum *.zip *.tar.gz > checksums.txt)
+      - name: scoop manifest
+        run: |
+          v=${GITHUB_REF_NAME#v}
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
+          h() { grep " $1\$" dist/checksums.txt | cut -d' ' -f1; }
+          jq -n --arg v "$v" --arg tag "$GITHUB_REF_NAME" --arg url "$url" --arg repo "$GITHUB_REPOSITORY" \
+             --arg h64 "$(h par_${GITHUB_REF_NAME}_windows_amd64.zip)" --arg harm "$(h par_${GITHUB_REF_NAME}_windows_arm64.zip)" '{
+            version: $v,
+            description: "Run many shell commands in one tool call: a parallel command runner for AI coding agents.",
+            homepage: ("https://github.com/" + $repo),
+            license: "MIT",
+            architecture: {
+              "64bit": { url: ($url + "/par_" + $tag + "_windows_amd64.zip"), hash: $h64, extract_dir: ("par_" + $tag + "_windows_amd64") },
+              "arm64": { url: ($url + "/par_" + $tag + "_windows_arm64.zip"), hash: $harm, extract_dir: ("par_" + $tag + "_windows_arm64") }
+            },
+            bin: "par.exe",
+            checkver: "github",
+            autoupdate: { architecture: {
+              "64bit": { url: ("https://github.com/" + $repo + "/releases/download/v$version/par_v$version_windows_amd64.zip"), extract_dir: "par_v$version_windows_amd64" },
+              "arm64": { url: ("https://github.com/" + $repo + "/releases/download/v$version/par_v$version_windows_arm64.zip"), extract_dir: "par_v$version_windows_arm64" }
+            } }
+          }' > dist/par.json
+          cat dist/par.json
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<EOF
+          Binaries for Windows, Linux and macOS (amd64, arm64), SHA-256 in \`checksums.txt\`.
+
+          | | |
+          |---|---|
+          | Linux, macOS | \`curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/install.sh \| sh\` |
+          | Windows | \`irm https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/install.ps1 \| iex\` |
+          | Scoop | \`scoop install https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/par.json\` |
+          | Go | \`go install github.com/${GITHUB_REPOSITORY}/cmd/par@${GITHUB_REF_NAME}\` |
+          EOF
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.tar.gz dist/checksums.txt dist/par.json --notes-file notes.md --title "par $GITHUB_REF_NAME"
+
+  install-test:
+    needs: release
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: install.sh
+        if: runner.os != 'Windows'
+        run: PAR_VERSION=$GITHUB_REF_NAME sh install.sh && ~/.local/bin/par run "echo installed-ok"
+      - name: install.ps1
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:PAR_VERSION = $env:GITHUB_REF_NAME
+          ./install.ps1
+          & "$env:LOCALAPPDATA\Programs\par\par.exe" run "echo installed-ok"

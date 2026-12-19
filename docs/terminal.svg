@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="332" viewBox="0 0 900 332" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="par map output in a terminal">
+<title>par map output in a terminal</title>
+<style>
+.draw{stroke-dasharray:var(--len);animation:draw 1.6s ease-out .2s backwards}
+.fade{animation:fade .6s ease-out backwards}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.draw,.fade,.rise{animation:none}}
+</style>
+<rect width="900" height="332" rx="12" fill="#0d1117" stroke="#30363d"/>
+<path d="M0 12 Q0 0 12 0 H888 Q900 0 900 12 V36 H0 Z" fill="#161b22"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="450.0" y="23" font-size="12" text-anchor="middle" fill="#8b949e">8 logs · 1 tool call · 341 tokens</text>
+<text x="24" y="64" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.15s"><tspan fill="#7ee787">$</tspan><tspan fill="#e6edf3"> par map --dedupe --grep &#x27;ERROR|WARN&#x27; &quot;tail -100 {}&quot; ::: svc*.log</tspan></text>
+<text x="24" y="86" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.24s"><tspan fill="#79c0ff" font-weight="700">par map: 8 ok, 0 failed, 0 killed/skipped · 0.3s · logs ~/.cache/par/r1219-2124</tspan></text>
+<text x="24" y="108" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.33s"><tspan fill="#d2a8ff">  x8: WARN cache: slow lookup on key=session (812ms)</tspan></text>
+<text x="24" y="130" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.42s"><tspan fill="#8b949e">#1 [svc01.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (= common lines above) [100 lines]  tail -100 svc01.log</tspan></text>
+<text x="24" y="152" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.51s"><tspan fill="#8b949e">#2 [svc02.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (= common lines above) [100 lines]  tail -100 svc02.log</tspan></text>
+<text x="24" y="174" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.60s"><tspan fill="#8b949e">#3 [svc03.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (= common lines above) [100 lines]  tail -100 svc03.log</tspan></text>
+<text x="24" y="196" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.69s"><tspan fill="#8b949e">#4 [svc04.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (= common lines above) [100 lines]  tail -100 svc04.log</tspan></text>
+<text x="24" y="218" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.78s"><tspan fill="#8b949e">#5 [svc05.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (= common lines above) [100 lines]  tail -100 svc05.log</tspan></text>
+<text x="24" y="240" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.87s"><tspan fill="#8b949e">#6 [svc06.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (+2 common) [100 lines]  tail -100 svc06.log</tspan></text>
+<text x="24" y="262" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:0.96s"><tspan fill="#ff7b72">  2026-12-19T10:06:24Z ERROR db: connection refused (host=db6.internal port=5432)</tspan></text>
+<text x="24" y="284" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:1.05s"><tspan fill="#8b949e">#7 [svc07.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.2s (= common lines above) [100 lines]  tail -100 svc07.log</tspan></text>
+<text x="24" y="306" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="13.5" xml:space="preserve" class="fade" style="animation-delay:1.14s"><tspan fill="#8b949e">#8 [svc08.log]</tspan><tspan fill="#3fb950" font-weight="700"> ok </tspan><tspan fill="#8b949e">0.3s (= common lines above) [100 lines]  tail -100 svc08.log</tspan></text>
+</svg>

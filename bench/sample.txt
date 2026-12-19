@@ -1,0 +1,12 @@
+$ par map --dedupe --grep 'ERROR|WARN' "tail -100 {}" ::: svc*.log
+par map: 8 ok, 0 failed, 0 killed/skipped · 0.3s · logs ~/.cache/par/r1219-2124
+  x8: WARN cache: slow lookup on key=session (812ms)
+#1 [svc01.log] ok 0.2s (= common lines above) [100 lines]  tail -100 svc01.log
+#2 [svc02.log] ok 0.2s (= common lines above) [100 lines]  tail -100 svc02.log
+#3 [svc03.log] ok 0.2s (= common lines above) [100 lines]  tail -100 svc03.log
+#4 [svc04.log] ok 0.2s (= common lines above) [100 lines]  tail -100 svc04.log
+#5 [svc05.log] ok 0.2s (= common lines above) [100 lines]  tail -100 svc05.log
+#6 [svc06.log] ok 0.2s (+2 common) [100 lines]  tail -100 svc06.log
+  2026-12-19T10:06:24Z ERROR db: connection refused (host=db6.internal port=5432)
+#7 [svc07.log] ok 0.2s (= common lines above) [100 lines]  tail -100 svc07.log
+#8 [svc08.log] ok 0.3s (= common lines above) [100 lines]  tail -100 svc08.log

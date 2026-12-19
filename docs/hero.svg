@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="par: run many shell commands in one tool call">
+<title>par: run many shell commands in one tool call</title>
+<style>
+.draw{stroke-dasharray:var(--len);animation:draw 1.6s ease-out .2s backwards}
+.fade{animation:fade .6s ease-out backwards}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.draw,.fade,.rise{animation:none}}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset=".55" stop-color="#101a33"/><stop offset="1" stop-color="#1b1440"/></linearGradient><linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fb5ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient><radialGradient id="glow" cx=".18" cy=".1" r=".7"><stop offset="0" stop-color="#338ced" stop-opacity=".35"/><stop offset="1" stop-color="#338ced" stop-opacity="0"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity=".06"/></pattern></defs>
+<rect width="900" height="250" rx="16" fill="url(#bg)"/><rect width="900" height="250" rx="16" fill="url(#dots)"/><rect width="900" height="250" rx="16" fill="url(#glow)"/>
+<text x="48" y="86" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace" font-size="56" font-weight="700" fill="url(#ink)" class="rise"><tspan fill="#5b6b8c">$ </tspan>par</text>
+<g class="rise" style="animation-delay:0.35s"><rect x="48" y="118" width="258" height="104" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".10"/><text x="70" y="174" font-size="44" font-weight="800" fill="url(#ink)">6.9×</text><text x="72" y="204" font-size="14" fill="#c9d4ea"><tspan font-weight="700">faster</tspan><tspan fill="#7f8db0"> · 32 jobs, one call</tspan></text></g>
+<g class="rise" style="animation-delay:0.53s"><rect x="326" y="118" width="258" height="104" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".10"/><text x="348" y="174" font-size="44" font-weight="800" fill="url(#ink)">−98.7%</text><text x="350" y="204" font-size="14" fill="#c9d4ea"><tspan font-weight="700">tokens</tspan><tspan fill="#7f8db0"> · checking 32 logs</tspan></text></g>
+<g class="rise" style="animation-delay:0.71s"><rect x="604" y="118" width="258" height="104" rx="14" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".10"/><text x="626" y="174" font-size="44" font-weight="800" fill="url(#ink)">32 → 1</text><text x="628" y="204" font-size="14" fill="#c9d4ea"><tspan font-weight="700">tool calls</tspan><tspan fill="#7f8db0"> · no subagent needed</tspan></text></g>
+</svg>

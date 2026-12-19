@@ -1,0 +1,10 @@
+{
+  "name": "par",
+  "description": "Run many shell commands in one tool call: parallel runs, map over inputs, races, dependency DAGs, polling and background jobs, with a short token-cheap report. Needs the par binary on PATH.",
+  "version": "1.2.1",
+  "author": { "name": "ravegoth" },
+  "homepage": "https://github.com/ravegoth/agentic-par",
+  "repository": "https://github.com/ravegoth/agentic-par",
+  "license": "MIT",
+  "keywords": ["parallel", "shell", "tokens", "agents", "cli"]
+}

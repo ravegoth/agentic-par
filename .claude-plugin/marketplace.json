@@ -1,0 +1,12 @@
+{
+  "name": "agentic-par",
+  "description": "par: parallel command runner for AI coding agents",
+  "owner": { "name": "ravegoth" },
+  "plugins": [
+    {
+      "name": "par",
+      "source": "./",
+      "description": "Run many shell commands in one tool call with a short, token-cheap report."
+    }
+  ]
+}

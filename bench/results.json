@@ -1,0 +1,79 @@
+{
+    "os": "Windows 11",
+    "time": [
+        {
+            "jobs": 1,
+            "sequential_ms": 1193,
+            "par_ms": 1266
+        },
+        {
+            "jobs": 2,
+            "sequential_ms": 2235,
+            "par_ms": 1280
+        },
+        {
+            "jobs": 4,
+            "sequential_ms": 4351,
+            "par_ms": 1307
+        },
+        {
+            "jobs": 8,
+            "sequential_ms": 8614,
+            "par_ms": 1376
+        },
+        {
+            "jobs": 16,
+            "sequential_ms": 17147,
+            "par_ms": 2585
+        },
+        {
+            "jobs": 32,
+            "sequential_ms": 34258,
+            "par_ms": 4944
+        }
+    ],
+    "tokens": [
+        {
+            "logs": 1,
+            "calls_baseline": 1,
+            "tokens_tail": 2636,
+            "tokens_tail_grep": 237,
+            "tokens_par": 121
+        },
+        {
+            "logs": 2,
+            "calls_baseline": 2,
+            "tokens_tail": 5351,
+            "tokens_tail_grep": 409,
+            "tokens_par": 132
+        },
+        {
+            "logs": 4,
+            "calls_baseline": 4,
+            "tokens_tail": 10879,
+            "tokens_tail_grep": 703,
+            "tokens_par": 192
+        },
+        {
+            "logs": 8,
+            "calls_baseline": 8,
+            "tokens_tail": 21885,
+            "tokens_tail_grep": 1302,
+            "tokens_par": 341
+        },
+        {
+            "logs": 16,
+            "calls_baseline": 16,
+            "tokens_tail": 44071,
+            "tokens_tail_grep": 2469,
+            "tokens_par": 639
+        },
+        {
+            "logs": 32,
+            "calls_baseline": 32,
+            "tokens_tail": 88240,
+            "tokens_tail_grep": 4832,
+            "tokens_par": 1119
+        }
+    ]
+}

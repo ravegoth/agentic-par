@@ -1,0 +1,40 @@
+# Binaries: this repo ships source only (releases are built by CI with -trimpath)
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/par
+/dist/
+/bin/
+
+# Go
+go.work
+go.work.sum
+coverage.*
+*.coverprofile
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# par state when PAR_HOME points inside the repo
+.par/
+
+# Python (bench/charts.py)
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
