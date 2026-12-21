@@ -47,7 +47,7 @@ if (( HAS_PWSH )); then o=$($PAR run "pwsh: 'ăîșț 🖤'"); ok "utf8: pwsh ou
 o=$($PAR run "$PY -c \"print('ș'*150+'END')\"")
 ok "utf8: long line cut on a character boundary" 'iconv -f utf-8 -t utf-8 <<<"$o" >/dev/null 2>&1'
 o=$($PAR run --json "echo j")
-ok "json: parses" '$PY -c "import json,sys; d=json.loads(sys.argv[1]); assert d[\"ok\"]==1" "$o"'
+ok "json: parses, no matched without grep" '$PY -c "import json,sys; d=json.loads(sys.argv[1]); assert d[\"ok\"]==1 and \"matched\" not in d[\"jobs\"][0]" "$o"'
 printf 'a: echo A\nb: echo B\nc: echo C\nafter: a,b\nd: false\ne: echo E\nafter: d\nf: echo F\nafter: e\n' > jobs.txt
 o=$($PAR dag jobs.txt); e=$?
 ok "dag: deps run, failed dep skips the chain" '[[ $e == 1 && $o == *"3 ok, 1 failed, 2 killed/skipped"* ]]'
@@ -71,6 +71,10 @@ o=$($PAR run -j 1 --stop-on-fail "false" "echo x" "echo y")
 ok "stop-on-fail: later jobs not started" '[[ $o != *"  x"* && $o == *"2 killed/skipped"* ]]'
 o=$($PAR run --grep '5$' --tail 50 --budget 3 "seq 1 100")
 ok "grep + budget cap" '[[ $o == *"budget reached"* && $o != *"  35"* ]]'
+o=$($PAR run --grep '5$' --tail 3 --dedupe "seq 1 100" "seq 1 100")
+ok "grep: count before tail and dedupe" '[[ $o == *"[10 matched / 100 lines]"* && $o == *"x2: 75"* && $o != *"x2: 65"* ]]'
+o=$($PAR run --json --grep '5$' --tail 1 "seq 1 100" "echo none")
+ok "grep: JSON counts include zero" '$PY -c "import json,sys; a,b=json.loads(sys.argv[1])[\"jobs\"]; assert a[\"matched\"]==10 and a[\"out\"]==[\"95\"] and b[\"matched\"]==0" "$o"'
 o=$($PAR run -q "true" "false")
 ok "-q shows only failures" '[[ $o == *"FAIL 1"* && $o != *"#1 ok"* ]]'
 o=$($PAR map --dedupe "echo same; echo {}" ::: u v w)

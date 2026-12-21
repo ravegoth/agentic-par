@@ -14,6 +14,10 @@ func report(o *opts, mode string, rs []result, el time.Duration) int {
 		r := &rs[i]
 		if r.Log != "" {
 			r.Lines, r.Out = readLines(r.Log, o.grep)
+			if o.grep != nil {
+				matched := len(r.Out) // before tail and dedupe; zero is meaningful
+				r.Matched = &matched
+			}
 		}
 		keep := o.tail
 		if r.Exit != 0 && r.Killed != "race" {
@@ -87,7 +91,9 @@ func report(o *opts, mode string, rs []result, el time.Duration) int {
 			lab, cw = " ["+short(r.Label, 60)+"]", 50
 		}
 		hid := ""
-		if r.Lines > len(r.Out)+r.Dup {
+		if r.Matched != nil {
+			hid = fmt.Sprintf(" [%d matched / %d lines]", *r.Matched, r.Lines)
+		} else if r.Lines > len(r.Out)+r.Dup {
 			hid = fmt.Sprintf(" [%d lines]", r.Lines)
 		}
 		fmt.Printf("#%d%s %s %.1fs%s%s  %s\n", r.N, lab, tag, r.Secs, extra, hid, short(r.Cmd, cw))
