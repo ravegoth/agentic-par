@@ -67,7 +67,7 @@ Per-job shell: prefix a command with `bash: `, `sh: `, `pwsh: `, `cmd: ` or `pow
 | `--rate N` | max job starts per minute (be polite to APIs) |
 | `--stop-on-fail` | stop everything after the first failure |
 | `-q` | show only failed jobs |
-| `--grep RE` | keep only matching output lines |
+| `--grep RE` | keep matching lines and show the count before tail and dedupe, e.g. `[10 matched / 100 lines]` (JSON: `matched`, including zero) |
 | `--tail N` / `--fail-tail N` | lines shown per ok / failed job (default 3 / 15) |
 | `--budget N` | hard cap on report lines (default 60) |
 | `--dedupe` | lines printed by 2+ jobs are shown once as `xN: line` |

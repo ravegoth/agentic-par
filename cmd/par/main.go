@@ -107,7 +107,7 @@ flags:
   --retry N       retry failed jobs with backoff 1s, 2s, 4s...
   --rate N        max job starts per minute (be polite to web APIs)
   --stop-on-fail  stop everything after the first failure
-  --grep RE       keep only matching output lines
+  --grep RE       keep matching lines and report their count before tail and dedupe
   --tail N        output lines shown per ok job (default 3)
   --fail-tail N   output lines shown per failed job (default 15)
   -q              show only failed jobs

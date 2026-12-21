@@ -27,6 +27,7 @@ type result struct {
 	Tries   int      `json:"tries"`
 	Killed  string   `json:"killed,omitempty"` // timeout | race | stopped | skipped
 	Lines   int      `json:"lines"`
+	Matched *int     `json:"matched,omitempty"`
 	Out     []string `json:"out,omitempty"`
 	Log     string   `json:"log"`
 	Cached  bool     `json:"cached,omitempty"`

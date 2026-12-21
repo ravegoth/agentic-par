@@ -22,7 +22,7 @@ description: Run many shell commands at once with one tool call and get a short,
 ## Flags that save tokens
 
 - `-q` only failures: best default for health checks.
-- `--grep RE` keep matching lines. `--tail N` lines per ok job (default 3), `--fail-tail N` (default 15).
+- `--grep RE` keep matching lines. The count in `[10 matched / 100 lines]` (JSON: `matched`) is before tail and dedupe. Check the log if matches were cut. `--tail N` lines per ok job (default 3), `--fail-tail N` (default 15).
 - `--dedupe` lines printed by 2+ jobs shown once as `xN: line`.
 - `--budget N` hard cap on report lines (default 60).
 - `--cache 10m` reuse an identical command + cwd result.
