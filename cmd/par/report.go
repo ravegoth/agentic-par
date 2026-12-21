@@ -14,10 +14,10 @@ func report(o *opts, mode string, rs []result, el time.Duration) int {
 		r := &rs[i]
 		if r.Log != "" {
 			r.Lines, r.Out = readLines(r.Log, o.grep)
-			if o.grep != nil {
-				matched := len(r.Out) // before tail and dedupe; zero is meaningful
-				r.Matched = &matched
-			}
+		}
+		if o.grep != nil {
+			matched := len(r.Out) // before tail and dedupe; zero is meaningful
+			r.Matched = &matched
 		}
 		keep := o.tail
 		if r.Exit != 0 && r.Killed != "race" {

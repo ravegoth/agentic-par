@@ -39,6 +39,8 @@ else
 fi
 o=$($PAR seq "echo a" "false" --- "echo never"); e=$?
 ok "seq: failure skips later groups" '[[ $e == 1 && $o == *"skipped"* && $o != *"  never"* ]]'
+o=$($PAR seq --json --grep x "false" --- "echo x"); e=$?
+ok "seq: grep reports zero matches for skipped jobs" '[[ $e == 1 ]] && $PY -c "import json,sys; a,b=json.loads(sys.argv[1])[\"jobs\"]; assert b[\"killed\"]==\"skipped\" and a[\"matched\"]==b[\"matched\"]==0" "$o"'
 o=$($PAR run --timeout 2s "sleep 30"); e=$?
 ok "timeout: kills + exit 1" '[[ $e == 1 && $o == *TIMEOUT* ]]'
 o=$($PAR run "echo ăîșț 🖤")
